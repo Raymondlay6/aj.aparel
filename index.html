@@ -53,7 +53,7 @@
           </h1>
 
           <p class="hero-description">
-            Bukan sekadar pakaian. Ini tentang karakter,
+            Bukan sekedar pakaian. Ini tentang karakter,
             kepercayaan diri, dan cara kamu mengekspresikan diri.
           </p>
 
@@ -153,6 +153,7 @@
 
       <div class="social-list">
 
+        <!-- WHATSAPP -->
         <a
           class="social-link"
           id="whatsapp-link"
@@ -167,6 +168,7 @@
           <span class="social-arrow">↗</span>
         </a>
 
+        <!-- FACEBOOK -->
         <a
           class="social-link"
           id="facebook-link"
@@ -180,9 +182,10 @@
           <span class="social-arrow">↗</span>
         </a>
 
+        <!-- KATALOG -->
         <a
           class="social-link"
-          id="instagram-link"
+          id="katalog-link"
           href="#"
           target="_blank"
           rel="noopener noreferrer"
@@ -190,6 +193,19 @@
           <span class="social-number">03</span>
           <span class="social-name">KATALOG</span>
           <span class="social-detail">Explore our collection</span>
+          <span class="social-arrow">↗</span>
+        </a>
+
+        <!-- TIKTOK -->
+        <a
+          class="social-link"
+          id="tiktok-link"
+          href="#"
+          aria-label="TikTok AJ APAREL"
+        >
+          <span class="social-number">04</span>
+          <span class="social-name">TIKTOK</span>
+          <span class="social-detail">Follow our TikTok</span>
           <span class="social-arrow">↗</span>
         </a>
 
@@ -214,26 +230,46 @@
     // SOCIAL MEDIA LINKS
     const socialLinks = {
 
-      // WHATSAPP DENGAN PESAN OTOMATIS
+      // WHATSAPP: PESAN LANGSUNG TANPA SALAM
       whatsapp:
-        "https://wa.me/6282220368163?text=Halo%20AJ%20APAREL%20%F0%9F%91%8B%0A%0ABisa%20custom%20jersey%20dan%20sablon%20kaos%3F",
+        "https://wa.me/6282220368163?text=Bisa%20custom%20jersey%20dan%20sablon%20kaos%3F",
 
+      // FACEBOOK
       facebook:
         "https://www.facebook.com/share/1GFoL5ohAn/?mibextid=wwXIfr",
 
-      instagram:
-        "https://drive.google.com/file/d/1b7FqGxWcSudVFU2AX6ULXBQ0m15NMD-E/view?usp=sharing"
+      // KATALOG
+      katalog:
+        "https://drive.google.com/file/d/1b7FqGxWcSudVFU2AX6ULXBQ0m15NMD-E/view?usp=sharing",
+
+      // TIKTOK
+      tiktok: "https://www.tiktok.com/@aj.aparel?_r=1&_t=ZS-9CKr6BenIo5"
 
     };
 
+    // APPLY SOCIAL MEDIA LINKS
     document.getElementById("whatsapp-link").href =
       socialLinks.whatsapp;
 
     document.getElementById("facebook-link").href =
       socialLinks.facebook;
 
-    document.getElementById("instagram-link").href =
-      socialLinks.instagram;
+    document.getElementById("katalog-link").href =
+      socialLinks.katalog;
+
+    // TIKTOK LINK
+    const tiktokElement =
+      document.getElementById("tiktok-link");
+
+    if (socialLinks.tiktok) {
+      tiktokElement.href = socialLinks.tiktok;
+      tiktokElement.target = "_blank";
+      tiktokElement.rel = "noopener noreferrer";
+    } else {
+      tiktokElement.addEventListener("click", function(event) {
+        event.preventDefault();
+      });
+    }
 
     // AUTOMATIC COPYRIGHT YEAR
     document.getElementById("year").textContent =
