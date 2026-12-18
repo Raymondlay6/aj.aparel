@@ -849,3 +849,29 @@ img {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* ARROW CONNECT DIRECTION */
+
+.connect-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.connect-arrow {
+  color: var(--gold);
+  font-size: 32px;
+  animation: arrowDown 1.2s ease-in-out infinite;
+}
+
+@keyframes arrowDown {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(9px);
+  }
+}
