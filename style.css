@@ -107,7 +107,7 @@ a:focus-visible {
 
 .nav a,
 .header-cta {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.5px;
   transition: color var(--transition);
@@ -157,9 +157,9 @@ a:focus-visible {
   align-items: center;
   gap: 15px;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 1.8px;
 }
 
 .hero-content {
@@ -180,7 +180,7 @@ a:focus-visible {
 .eyebrow,
 .small-label {
   color: var(--gold);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 3px;
 }
@@ -218,46 +218,24 @@ a:focus-visible {
 }
 
 .hero-description {
-  max-width: 410px;
-  margin: 28px 0 32px;
+  max-width: 430px;
+  margin: 28px 0 0;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.9;
-}
-
-.primary-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 35px;
-  min-height: 52px;
-  padding: 15px 22px;
-  background: var(--gold);
-  color: var(--black);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  transition:
-    background var(--transition),
-    transform var(--transition);
-}
-
-.primary-button:hover {
-  background: var(--cream);
-  transform: translateY(-3px);
-}
-
-.primary-button span {
-  font-size: 17px;
 }
 
 .hero-bottom {
   padding-top: 20px;
   border-top: 1px solid var(--line);
+  justify-content: flex-end;
 }
 
 .hero-bottom a {
   color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 1.8px;
+  transition: color var(--transition);
 }
 
 /* =========================================
@@ -279,7 +257,7 @@ a:focus-visible {
   z-index: 5;
   width: clamp(220px, 30vw, 380px);
   aspect-ratio: 1;
-  padding: 5px;
+  padding: 8px;
   border: 1px solid var(--gold);
   border-radius: 50%;
   background: #1b1a17;
@@ -311,8 +289,8 @@ a:focus-visible {
 
 .main-logo {
   display: block;
-  width: 112%;
-  height: 112%;
+  width: 90%;
+  height: 90%;
   max-width: none;
   max-height: none;
   object-fit: contain;
@@ -322,7 +300,7 @@ a:focus-visible {
 }
 
 .logo-frame:hover .main-logo {
-  transform: scale(1.04);
+  transform: scale(1.03);
 }
 
 /* =========================================
@@ -406,18 +384,8 @@ a:focus-visible {
   position: absolute;
   bottom: 3px;
   color: var(--gold);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 4px;
-  z-index: 6;
-}
-
-.visual-number {
-  position: absolute;
-  right: 0;
-  bottom: 3px;
-  color: var(--muted);
-  font-size: 9px;
-  letter-spacing: 2px;
   z-index: 6;
 }
 
@@ -476,15 +444,7 @@ a:focus-visible {
   padding: clamp(65px, 9vw, 110px) var(--side-padding);
 }
 
-.section-index {
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  color: var(--gold);
-}
-
 .connect-heading {
-  margin-top: 45px;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
@@ -511,9 +471,9 @@ a:focus-visible {
 
 .connect-intro {
   width: 100%;
-  max-width: 310px;
+  max-width: 340px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.9;
   padding-bottom: 8px;
   display: flex;
@@ -525,7 +485,7 @@ a:focus-visible {
 .connect-arrow {
   display: inline-block;
   color: var(--gold);
-  font-size: 32px;
+  font-size: 34px;
   line-height: 1;
   text-shadow: 0 0 12px rgba(201, 166, 77, 0.3);
   animation: arrowDown 1.4s ease-in-out infinite;
@@ -553,7 +513,7 @@ a:focus-visible {
 }
 
 .social-link {
-  min-height: 85px;
+  min-height: 88px;
   display: grid;
   grid-template-columns: 45px minmax(0, 1.5fr) minmax(0, 1fr) 40px;
   align-items: center;
@@ -572,13 +532,13 @@ a:focus-visible {
 .social-number,
 .social-detail {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 1px;
 }
 
 .social-name {
   min-width: 0;
-  font-size: clamp(15px, 1.5vw, 19px);
+  font-size: clamp(16px, 1.5vw, 20px);
   font-weight: 700;
   letter-spacing: 2px;
   overflow-wrap: anywhere;
@@ -586,7 +546,7 @@ a:focus-visible {
 
 .social-arrow {
   color: var(--gold);
-  font-size: 24px;
+  font-size: 25px;
   text-align: right;
   transition: transform var(--transition);
 }
@@ -612,7 +572,7 @@ a:focus-visible {
 .footer p,
 .copyright {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.5px;
   line-height: 1.8;
@@ -742,7 +702,7 @@ a:focus-visible {
   }
 
   .connect-intro {
-    max-width: 400px;
+    max-width: 430px;
   }
 
   .social-link {
@@ -755,7 +715,7 @@ a:focus-visible {
 }
 
 /* =========================================
-   TABLET PORTRAIT
+   TABLET PORTRAIT & MOBILE
 ========================================= */
 
 @media (max-width: 600px) {
@@ -773,21 +733,28 @@ a:focus-visible {
   }
 
   .hero-content {
-    padding: 55px 0 40px;
+    padding: 48px 0 35px;
+    gap: 12px;
   }
 
   .hero-description {
     max-width: 100%;
-    font-size: 13px;
-    margin: 23px 0 28px;
+    font-size: 15px;
+    line-height: 1.85;
+    margin: 22px 0 0;
   }
 
   .hero-visual {
-    min-height: 350px;
+    min-height: 370px;
   }
 
   .logo-frame {
-    width: min(65vw, 270px);
+    width: min(66vw, 275px);
+  }
+
+  .main-logo {
+    width: 88%;
+    height: 88%;
   }
 
   .orbit-outer {
@@ -803,12 +770,18 @@ a:focus-visible {
   }
 
   .visual-caption {
-    font-size: 8px;
+    font-size: 9px;
     letter-spacing: 3px;
   }
 
-  .visual-number {
-    font-size: 8px;
+  .hero-topline,
+  .hero-bottom {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .hero-bottom {
+    padding-top: 17px;
   }
 
   .statement {
@@ -816,28 +789,38 @@ a:focus-visible {
   }
 
   .marquee-content {
-    font-size: 25px;
+    font-size: 27px;
   }
 
   .connect {
-    padding-top: 65px;
-    padding-bottom: 70px;
+    padding-top: 70px;
+    padding-bottom: 75px;
   }
 
   .connect-heading {
-    margin-top: 35px;
+    gap: 25px;
   }
 
   .connect h2 {
-    font-size: clamp(48px, 10vw, 68px);
+    font-size: clamp(52px, 10vw, 70px);
+  }
+
+  .connect-intro {
+    max-width: 100%;
+    font-size: 15px;
+    line-height: 1.9;
   }
 
   .social-list {
-    margin-top: 40px;
+    margin-top: 42px;
   }
 
   .social-link {
-    min-height: 76px;
+    min-height: 80px;
+  }
+
+  .social-name {
+    font-size: 16px;
   }
 
   .footer {
@@ -854,7 +837,7 @@ a:focus-visible {
 
 @media (max-width: 420px) {
   :root {
-    --side-padding: 5%;
+    --side-padding: 6%;
   }
 
   .header {
@@ -862,44 +845,51 @@ a:focus-visible {
   }
 
   .nav {
-    gap: 22px;
+    gap: 24px;
   }
 
   .nav a {
-    font-size: 8px;
-    letter-spacing: 1px;
+    font-size: 10px;
+    letter-spacing: 1.2px;
   }
 
-  .hero-topline,
-  .hero-bottom {
-    font-size: 7px;
+  .hero-topline {
+    font-size: 8px;
     letter-spacing: 0.8px;
     gap: 8px;
   }
 
+  .hero-bottom {
+    font-size: 9px;
+  }
+
   .hero h1 {
-    font-size: clamp(43px, 11.5vw, 52px);
+    font-size: clamp(45px, 11.5vw, 54px);
     letter-spacing: -2px;
   }
 
   .eyebrow {
-    font-size: 9px;
+    font-size: 10px;
     letter-spacing: 2px;
     margin-bottom: 20px;
   }
 
-  .primary-button {
-    gap: 22px;
-    padding: 14px 16px;
-    font-size: 9px;
+  .hero-description {
+    font-size: 14px;
+    line-height: 1.85;
   }
 
   .hero-visual {
-    min-height: 325px;
+    min-height: 340px;
   }
 
   .logo-frame {
-    width: min(68vw, 245px);
+    width: min(68vw, 250px);
+  }
+
+  .main-logo {
+    width: 86%;
+    height: 86%;
   }
 
   .orbit-outer {
@@ -916,11 +906,8 @@ a:focus-visible {
 
   .visual-caption {
     bottom: 0;
-    font-size: 7px;
-  }
-
-  .visual-number {
-    font-size: 7px;
+    font-size: 8px;
+    letter-spacing: 3px;
   }
 
   .statement {
@@ -928,58 +915,58 @@ a:focus-visible {
   }
 
   .marquee-content {
-    font-size: 22px;
+    font-size: 23px;
     gap: 23px;
     padding-right: 23px;
   }
 
   .connect {
-    padding: 60px 6%;
+    padding: 65px 6%;
   }
 
   .connect h2 {
-    font-size: clamp(42px, 10.5vw, 55px);
+    font-size: clamp(44px, 10.5vw, 58px);
     letter-spacing: -2px;
   }
 
   .connect-intro {
-    font-size: 12px;
-    gap: 12px;
+    font-size: 14px;
+    gap: 13px;
   }
 
   .connect-arrow {
-    font-size: 29px;
+    font-size: 30px;
   }
 
   .social-link {
-    min-height: 70px;
-    grid-template-columns: 27px minmax(0, 1fr) 25px;
+    min-height: 74px;
+    grid-template-columns: 28px minmax(0, 1fr) 25px;
     gap: 10px;
   }
 
   .social-name {
-    font-size: 13px;
+    font-size: 14px;
     letter-spacing: 1.3px;
   }
 
   .social-number {
-    font-size: 9px;
+    font-size: 10px;
   }
 
   .social-arrow {
-    font-size: 21px;
+    font-size: 22px;
   }
 
   .footer {
-    padding: 32px 6%;
+    padding: 34px 6%;
   }
 
   .footer p {
-    font-size: 8px;
+    font-size: 9px;
   }
 
   .copyright {
-    font-size: 7px;
+    font-size: 8px;
     text-align: center;
   }
 }
@@ -990,15 +977,15 @@ a:focus-visible {
 
 @media (max-width: 340px) {
   .nav {
-    gap: 15px;
+    gap: 18px;
   }
 
   .nav a {
-    font-size: 7px;
+    font-size: 9px;
   }
 
   .hero-topline {
-    font-size: 6px;
+    font-size: 7px;
     letter-spacing: 0.5px;
   }
 
@@ -1007,11 +994,16 @@ a:focus-visible {
   }
 
   .hero-visual {
-    min-height: 290px;
+    min-height: 300px;
   }
 
   .logo-frame {
     width: 190px;
+  }
+
+  .main-logo {
+    width: 84%;
+    height: 84%;
   }
 
   .connect h2 {
@@ -1019,7 +1011,7 @@ a:focus-visible {
   }
 
   .social-name {
-    font-size: 11px;
+    font-size: 12px;
   }
 }
 
