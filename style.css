@@ -1,6 +1,6 @@
 /* =========================================
    AJ APAREL - BLACK & GOLD LUXURY WEBSITE
-   UPDATED VERSION - 2 MAIN SECTIONS
+   UPDATED VERSION - CONNECT ARROW
 ========================================= */
 
 /* GLOBAL VARIABLES */
@@ -216,8 +216,6 @@ img {
   isolation: isolate;
 }
 
-/* LOGO FRAME */
-
 .logo-frame {
   position: relative;
   z-index: 5;
@@ -242,8 +240,6 @@ img {
     0 0 100px rgba(201, 166, 77, 0.10);
 }
 
-/* LOGO CROP */
-
 .logo-crop {
   width: 100%;
   height: 100%;
@@ -254,8 +250,6 @@ img {
   justify-content: center;
   background: #1b1a17;
 }
-
-/* LOGO IMAGE */
 
 .main-logo {
   display: block;
@@ -286,16 +280,12 @@ img {
   pointer-events: none;
 }
 
-/* OUTER CIRCLE */
-
 .orbit-outer {
   width: min(95%, 500px);
   aspect-ratio: 1;
   border: 1px dashed rgba(201, 166, 77, 0.25);
   animation: orbitRotate 28s linear infinite;
 }
-
-/* MIDDLE CIRCLE */
 
 .orbit-middle {
   width: min(82%, 420px);
@@ -304,16 +294,12 @@ img {
   animation: orbitRotateReverse 20s linear infinite;
 }
 
-/* INNER CIRCLE */
-
 .orbit-inner {
   width: min(69%, 360px);
   aspect-ratio: 1;
   border: 1px solid rgba(201, 166, 77, 0.65);
   animation: orbitRotate 14s linear infinite;
 }
-
-/* GOLD DOT */
 
 .orbit-dot {
   position: absolute;
@@ -341,8 +327,6 @@ img {
   right: -4px;
 }
 
-/* ORBIT KEYFRAMES */
-
 @keyframes orbitRotate {
   from {
     transform: translate(-50%, -50%) rotate(0deg);
@@ -362,8 +346,6 @@ img {
     transform: translate(-50%, -50%) rotate(0deg);
   }
 }
-
-/* LOGO CAPTION */
 
 .visual-caption {
   position: absolute;
@@ -463,15 +445,45 @@ img {
   color: var(--gold);
 }
 
+/* CONNECT INTRO + ARROW */
+
 .connect-intro {
   max-width: 300px;
   color: var(--muted);
   font-size: 13px;
   line-height: 1.9;
   padding-bottom: 8px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
 }
 
-/* SOCIAL LIST */
+.connect-arrow {
+  display: inline-block;
+  color: var(--gold);
+  font-size: 32px;
+  line-height: 1;
+  text-shadow: 0 0 12px rgba(201, 166, 77, 0.3);
+  animation: arrowDown 1.4s ease-in-out infinite;
+}
+
+@keyframes arrowDown {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.75;
+  }
+
+  50% {
+    transform: translateY(10px);
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   SOCIAL LIST
+========================================= */
 
 .social-list {
   margin-top: 65px;
@@ -674,6 +686,10 @@ img {
     gap: 25px;
   }
 
+  .connect-intro {
+    gap: 12px;
+  }
+
   .social-link {
     grid-template-columns: 30px 1fr 25px;
     min-height: 80px;
@@ -777,6 +793,11 @@ img {
 
   .connect-intro {
     font-size: 12px;
+    gap: 12px;
+  }
+
+  .connect-arrow {
+    font-size: 29px;
   }
 
   .social-link {
@@ -839,7 +860,8 @@ img {
   }
 
   .orbit,
-  .marquee-track {
+  .marquee-track,
+  .connect-arrow {
     animation: none;
   }
 
@@ -847,31 +869,5 @@ img {
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
-  }
-}
-
-
-/* ARROW CONNECT DIRECTION */
-
-.connect-intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 15px;
-}
-
-.connect-arrow {
-  color: var(--gold);
-  font-size: 32px;
-  animation: arrowDown 1.2s ease-in-out infinite;
-}
-
-@keyframes arrowDown {
-  0%, 100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(9px);
   }
 }
