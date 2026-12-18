@@ -8,21 +8,17 @@
 
   <title>AJ APAREL | Wear Your Identity</title>
 
-  <!-- GOOGLE FONTS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <!-- CSS -->
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <!-- NAVIGATION -->
   <header class="header">
-
     <nav class="nav">
       <a href="#home">HOME</a>
       <a href="#connect">CONNECT</a>
@@ -31,13 +27,10 @@
     <a href="#connect" class="header-cta">
       GET IN TOUCH <span>↗</span>
     </a>
-
   </header>
-
 
   <main>
 
-    <!-- TAMPILAN 1: HOME -->
     <section class="hero" id="home">
 
       <div class="hero-topline">
@@ -45,10 +38,8 @@
         <span>EST. AJ APAREL</span>
       </div>
 
-
       <div class="hero-content">
 
-        <!-- LEFT CONTENT -->
         <div class="hero-copy">
 
           <p class="eyebrow">
@@ -72,54 +63,36 @@
 
         </div>
 
-
-        <!-- RIGHT LOGO SECTION -->
         <div class="hero-visual">
 
-          <!-- OUTER ORBIT -->
           <div class="orbit orbit-outer">
             <span class="orbit-dot"></span>
           </div>
 
-          <!-- MIDDLE ORBIT -->
           <div class="orbit orbit-middle">
             <span class="orbit-dot"></span>
           </div>
 
-          <!-- INNER ORBIT -->
           <div class="orbit orbit-inner">
             <span class="orbit-dot"></span>
           </div>
 
-
-          <!-- LOGO -->
           <div class="logo-frame">
-
             <div class="logo-crop">
-
               <img
                 src="image/aj.aparel.png"
                 alt="Logo AJ APAREL"
                 class="main-logo"
               >
-
             </div>
-
           </div>
 
-
-          <span class="visual-caption">
-            A J A P A R E L ®
-          </span>
-
-          <span class="visual-number">
-            01 / 02
-          </span>
+          <span class="visual-caption">A J A P A R E L ®</span>
+          <span class="visual-number">01 / 02</span>
 
         </div>
 
       </div>
-
 
       <div class="hero-bottom">
         <span>CONFIDENCE IN EVERY DETAIL</span>
@@ -128,8 +101,6 @@
 
     </section>
 
-
-    <!-- MOVING TEXT -->
     <section class="statement">
 
       <div class="marquee-track">
@@ -156,30 +127,22 @@
 
     </section>
 
-
-    <!-- TAMPILAN 2: CONNECT -->
     <section class="connect" id="connect">
 
       <div class="section-index">
         02 — FIND US ONLINE
       </div>
 
-
       <div class="connect-heading">
 
         <div>
-
-          <p class="small-label">
-            LET'S CONNECT
-          </p>
+          <p class="small-label">LET'S CONNECT</p>
 
           <h2>
             STAY IN<br>
             <span>THE LOOP.</span>
           </h2>
-
         </div>
-
 
         <p class="connect-intro">
           Temukan AJ APAREL, lihat katalog,
@@ -188,8 +151,6 @@
 
       </div>
 
-
-      <!-- SOCIAL MEDIA LINKS -->
       <div class="social-list">
 
         <a
@@ -198,13 +159,13 @@
           href="#"
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="Chat WhatsApp AJ APAREL"
         >
           <span class="social-number">01</span>
           <span class="social-name">WHATSAPP</span>
           <span class="social-detail">Chat with us</span>
           <span class="social-arrow">↗</span>
         </a>
-
 
         <a
           class="social-link"
@@ -218,7 +179,6 @@
           <span class="social-detail">Follow our page</span>
           <span class="social-arrow">↗</span>
         </a>
-
 
         <a
           class="social-link"
@@ -239,13 +199,9 @@
 
   </main>
 
-
-  <!-- FOOTER -->
   <footer class="footer">
 
-    <p>
-      WEAR YOUR IDENTITY. OWN YOUR STYLE.
-    </p>
+    <p>WEAR YOUR IDENTITY. OWN YOUR STYLE.</p>
 
     <span class="copyright">
       © <span id="year"></span> AJ APAREL. ALL RIGHTS RESERVED.
@@ -253,21 +209,22 @@
 
   </footer>
 
-
-  <!-- JAVASCRIPT -->
   <script>
 
     // SOCIAL MEDIA LINKS
     const socialLinks = {
 
-      whatsapp: "https://wa.me/6282220368163",
+      // WHATSAPP DENGAN PESAN OTOMATIS
+      whatsapp:
+        "https://wa.me/6282220368163?text=Halo%20AJ%20APAREL%20%F0%9F%91%8B%0A%0ABisa%20custom%20jersey%20dan%20sablon%20kaos%3F",
 
-      facebook: "https://www.facebook.com/share/1GFoL5ohAn/?mibextid=wwXIfr",
+      facebook:
+        "https://www.facebook.com/share/1GFoL5ohAn/?mibextid=wwXIfr",
 
-      instagram: "https://drive.google.com/file/d/1b7FqGxWcSudVFU2AX6ULXBQ0m15NMD-E/view?usp=sharing"
+      instagram:
+        "https://drive.google.com/file/d/1b7FqGxWcSudVFU2AX6ULXBQ0m15NMD-E/view?usp=sharing"
 
     };
-
 
     document.getElementById("whatsapp-link").href =
       socialLinks.whatsapp;
@@ -278,11 +235,9 @@
     document.getElementById("instagram-link").href =
       socialLinks.instagram;
 
-
     // AUTOMATIC COPYRIGHT YEAR
     document.getElementById("year").textContent =
       new Date().getFullYear();
-
 
     // CLICK ANIMATION FOR TEXT
     document.addEventListener("click", function(event) {
