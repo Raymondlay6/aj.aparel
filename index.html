@@ -3,25 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <meta name="theme-color" content="#11110f">
-  <meta name="color-scheme" content="dark">
-
-  <meta
-    name="description"
-    content="AJ APAREL — Wear Your Identity. Own Your Style. Temukan koleksi jersey custom dan sablon kaos."
-  >
-
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="AJ APAREL | Wear Your Identity">
-  <meta
-    property="og:description"
-    content="Bukan sekadar pakaian. Ekspresikan karakter dan identitasmu bersama AJ APAREL."
-  >
-  <meta
-    property="og:image"
-    content="https://raymondlay6.github.io/aj.aparel/image/aj.aparel.png"
-  >
+  <meta name="description" content="AJ APAREL - Wear Your Identity. Own Your Style.">
 
   <title>AJ APAREL | Wear Your Identity</title>
 
@@ -38,13 +21,9 @@
 
 <body>
 
-  <a class="skip-link" href="#main-content">
-    Lewati ke konten utama
-  </a>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
 
-  <!-- HEADER -->
   <header class="header">
-
     <nav class="nav" aria-label="Navigasi utama">
       <a href="#home">HOME</a>
       <a href="#connect">CONNECT</a>
@@ -53,7 +32,6 @@
     <a href="#connect" class="header-cta">
       GET IN TOUCH <span aria-hidden="true">↗</span>
     </a>
-
   </header>
 
   <main id="main-content">
@@ -87,7 +65,6 @@
 
         </div>
 
-        <!-- LOGO ORBIT -->
         <div class="hero-visual" aria-label="Logo AJ APAREL">
 
           <div class="orbit orbit-outer" aria-hidden="true">
@@ -103,7 +80,6 @@
           </div>
 
           <div class="logo-frame">
-
             <div class="logo-crop">
               <img
                 src="image/aj.aparel.png"
@@ -112,8 +88,9 @@
                 fetchpriority="high"
               >
             </div>
-
           </div>
+
+          <span class="visual-caption">A J A P A R E L ®</span>
 
         </div>
 
@@ -158,35 +135,30 @@
       <div class="connect-heading">
 
         <div>
-
           <p class="small-label">LET'S CONNECT</p>
 
           <h2>
             STAY IN<br>
             <span>THE LOOP.</span>
           </h2>
-
         </div>
 
         <div class="connect-intro">
-
           Temukan AJ APAREL, lihat katalog,
           dan hubungi kami melalui platform di bawah ini.
 
           <span class="connect-arrow" aria-hidden="true">↓</span>
-
         </div>
 
       </div>
 
-      <!-- SOCIAL MEDIA LINKS -->
       <div class="social-list">
 
         <!-- WHATSAPP -->
         <a
           class="social-link"
           id="whatsapp-link"
-          href="https://wa.me/6282220368163?text=Bisa%20custom%20jersey%20dan%20sablon%20kaos%3F"
+          href="#"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat WhatsApp AJ APAREL"
@@ -201,7 +173,7 @@
         <a
           class="social-link"
           id="facebook-link"
-          href="https://www.facebook.com/share/1GFoL5ohAn/?mibextid=wwXIfr"
+          href="#"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Facebook AJ APAREL"
@@ -216,7 +188,7 @@
         <a
           class="social-link"
           id="katalog-link"
-          href="https://drive.google.com/file/d/1b7FqGxWcSudVFU2AX6ULXBQ0m15NMD-E/view?usp=sharing"
+          href="#"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Lihat katalog AJ APAREL"
@@ -231,7 +203,7 @@
         <a
           class="social-link"
           id="tiktok-link"
-          href="https://www.tiktok.com/@aj.aparel?_r=1&_t=ZS-9CKr6BenIo5"
+          href="#"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="TikTok AJ APAREL"
@@ -259,8 +231,35 @@
 
   </footer>
 
-  <!-- JAVASCRIPT -->
   <script>
+    // SOCIAL MEDIA LINKS
+    const socialLinks = {
+      whatsapp:
+        "https://wa.me/6282220368163?text=Bisa%20custom%20jersey%20dan%20sablon%20kaos%3F",
+
+      facebook:
+        "https://www.facebook.com/share/1GFoL5ohAn/?mibextid=wwXIfr",
+
+      katalog:
+        "https://drive.google.com/file/d/1b7FqGxWcSudVFU2AX6ULXBQ0m15NMD-E/view?usp=sharing",
+
+      tiktok:
+        "https://www.tiktok.com/@aj.aparel?_r=1&_t=ZS-9CKr6BenIo5"
+    };
+
+    // APPLY SOCIAL MEDIA LINKS
+    const linkElements = {
+      whatsapp: document.getElementById("whatsapp-link"),
+      facebook: document.getElementById("facebook-link"),
+      katalog: document.getElementById("katalog-link"),
+      tiktok: document.getElementById("tiktok-link")
+    };
+
+    Object.entries(linkElements).forEach(([name, element]) => {
+      if (element && socialLinks[name]) {
+        element.href = socialLinks[name];
+      }
+    });
 
     // AUTOMATIC COPYRIGHT YEAR
     const yearElement = document.getElementById("year");
@@ -271,7 +270,6 @@
 
     // TEXT CLICK ANIMATION
     document.addEventListener("click", function(event) {
-
       const element = event.target.closest(
         "h1, h2, h3, p, a, span"
       );
@@ -291,9 +289,7 @@
         },
         { once: true }
       );
-
     });
-
   </script>
 
 </body>
