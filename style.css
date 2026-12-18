@@ -1,6 +1,6 @@
 /* =========================================
-   AJ APAREL - BLACK & GOLD LUXURY WEBSITE
-   UPDATED VERSION - CONNECT ARROW
+   AJ APAREL - RESPONSIVE LUXURY WEBSITE
+   BLACK & GOLD EDITION
 ========================================= */
 
 /* GLOBAL VARIABLES */
@@ -12,6 +12,10 @@
   --gold-light: #f0cf72;
   --muted: #a7a398;
   --line: rgba(238, 234, 224, 0.17);
+
+  --container: 1200px;
+  --side-padding: clamp(20px, 7vw, 100px);
+  --transition: 0.3s ease;
 }
 
 * {
@@ -22,14 +26,18 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 90px;
 }
 
 body {
+  width: 100%;
+  min-height: 100vh;
   background: var(--black);
   color: var(--cream);
   font-family: "DM Sans", sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 a {
@@ -38,7 +46,39 @@ a {
 }
 
 img {
+  display: block;
   max-width: 100%;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--black);
+}
+
+/* KEYBOARD ACCESSIBILITY */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 15px;
+  z-index: 100;
+  padding: 12px 18px;
+  background: var(--gold);
+  color: var(--black);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 15px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 5px;
 }
 
 /* =========================================
@@ -48,10 +88,11 @@ img {
 .header {
   width: 100%;
   min-height: 86px;
-  padding: 0 7%;
+  padding: 0 var(--side-padding);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 20px;
   border-bottom: 1px solid var(--line);
   background: var(--black);
   position: relative;
@@ -61,7 +102,7 @@ img {
 .nav {
   display: flex;
   align-items: center;
-  gap: 38px;
+  gap: clamp(20px, 3vw, 38px);
 }
 
 .nav a,
@@ -69,7 +110,7 @@ img {
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.5px;
-  transition: color 0.3s ease;
+  transition: color var(--transition);
 }
 
 .nav a {
@@ -82,9 +123,12 @@ img {
 }
 
 .header-cta {
+  display: inline-flex;
+  align-items: center;
   border: 1px solid var(--gold);
   padding: 13px 18px;
   color: var(--gold);
+  white-space: nowrap;
 }
 
 .header-cta span {
@@ -96,8 +140,9 @@ img {
 ========================================= */
 
 .hero {
-  min-height: 680px;
-  padding: 30px 7% 25px;
+  width: 100%;
+  min-height: min(760px, calc(100svh - 86px));
+  padding: 30px var(--side-padding) 25px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -118,12 +163,18 @@ img {
 }
 
 .hero-content {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  align-items: center;
-  gap: 40px;
-  padding: 65px 0;
   width: 100%;
+  max-width: var(--container);
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(25px, 5vw, 65px);
+  padding: 55px 0;
+}
+
+.hero-copy {
+  min-width: 0;
 }
 
 .eyebrow,
@@ -144,6 +195,7 @@ img {
 .eyebrow span {
   width: 25px;
   height: 1px;
+  flex: 0 0 25px;
   background: var(--gold);
 }
 
@@ -152,11 +204,12 @@ img {
   font-family: "Playfair Display", serif;
   font-weight: 700;
   letter-spacing: -3px;
-  line-height: 0.94;
+  line-height: 0.98;
+  overflow-wrap: break-word;
 }
 
 .hero h1 {
-  font-size: clamp(55px, 8vw, 108px);
+  font-size: clamp(52px, 7.5vw, 108px);
 }
 
 .hero h1 em {
@@ -165,7 +218,7 @@ img {
 }
 
 .hero-description {
-  max-width: 390px;
+  max-width: 410px;
   margin: 28px 0 32px;
   color: var(--muted);
   font-size: 14px;
@@ -175,14 +228,18 @@ img {
 .primary-button {
   display: inline-flex;
   align-items: center;
-  gap: 40px;
-  padding: 17px 22px;
+  justify-content: center;
+  gap: 35px;
+  min-height: 52px;
+  padding: 15px 22px;
   background: var(--gold);
   color: var(--black);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 1.5px;
-  transition: 0.3s ease;
+  transition:
+    background var(--transition),
+    transform var(--transition);
 }
 
 .primary-button:hover {
@@ -209,6 +266,7 @@ img {
 
 .hero-visual {
   width: 100%;
+  min-width: 0;
   min-height: clamp(350px, 42vw, 520px);
   display: grid;
   place-items: center;
@@ -219,8 +277,8 @@ img {
 .logo-frame {
   position: relative;
   z-index: 5;
-  width: clamp(230px, 31vw, 380px);
-  aspect-ratio: 1 / 1;
+  width: clamp(220px, 30vw, 380px);
+  aspect-ratio: 1;
   padding: 5px;
   border: 1px solid var(--gold);
   border-radius: 50%;
@@ -237,7 +295,7 @@ img {
 .logo-frame:hover {
   box-shadow:
     0 0 55px rgba(201, 166, 77, 0.25),
-    0 0 100px rgba(201, 166, 77, 0.10);
+    0 0 100px rgba(201, 166, 77, 0.1);
 }
 
 .logo-crop {
@@ -260,7 +318,6 @@ img {
   object-fit: contain;
   object-position: center;
   border-radius: 50%;
-  transform: none;
   transition: transform 0.4s ease;
 }
 
@@ -331,7 +388,6 @@ img {
   from {
     transform: translate(-50%, -50%) rotate(0deg);
   }
-
   to {
     transform: translate(-50%, -50%) rotate(360deg);
   }
@@ -341,7 +397,6 @@ img {
   from {
     transform: translate(-50%, -50%) rotate(360deg);
   }
-
   to {
     transform: translate(-50%, -50%) rotate(0deg);
   }
@@ -381,17 +436,18 @@ img {
   display: flex;
   width: max-content;
   animation: marqueeMove 25s linear infinite;
+  will-change: transform;
 }
 
 .marquee-content {
   display: flex;
   align-items: center;
   flex-shrink: 0;
-  gap: 65px;
-  padding-right: 65px;
+  gap: clamp(25px, 5vw, 65px);
+  padding-right: clamp(25px, 5vw, 65px);
   white-space: nowrap;
   font-family: "Playfair Display", serif;
-  font-size: clamp(28px, 4vw, 54px);
+  font-size: clamp(25px, 4vw, 54px);
   font-weight: 700;
   letter-spacing: 2px;
 }
@@ -404,7 +460,6 @@ img {
   from {
     transform: translateX(0);
   }
-
   to {
     transform: translateX(-50%);
   }
@@ -415,7 +470,10 @@ img {
 ========================================= */
 
 .connect {
-  padding: 100px 12%;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(65px, 9vw, 110px) var(--side-padding);
 }
 
 .section-index {
@@ -429,8 +487,12 @@ img {
   margin-top: 45px;
   display: flex;
   justify-content: space-between;
-  align-items: end;
-  gap: 40px;
+  align-items: flex-end;
+  gap: clamp(25px, 5vw, 60px);
+}
+
+.connect-heading > div {
+  min-width: 0;
 }
 
 .connect-heading .small-label {
@@ -438,7 +500,7 @@ img {
 }
 
 .connect h2 {
-  font-size: clamp(48px, 6vw, 78px);
+  font-size: clamp(48px, 6.5vw, 82px);
 }
 
 .connect h2 span {
@@ -448,12 +510,12 @@ img {
 /* CONNECT INTRO + ARROW */
 
 .connect-intro {
-  max-width: 300px;
+  width: 100%;
+  max-width: 310px;
   color: var(--muted);
   font-size: 13px;
   line-height: 1.9;
   padding-bottom: 8px;
-
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -467,6 +529,7 @@ img {
   line-height: 1;
   text-shadow: 0 0 12px rgba(201, 166, 77, 0.3);
   animation: arrowDown 1.4s ease-in-out infinite;
+  will-change: transform;
 }
 
 @keyframes arrowDown {
@@ -474,7 +537,6 @@ img {
     transform: translateY(0);
     opacity: 0.75;
   }
-
   50% {
     transform: translateY(10px);
     opacity: 1;
@@ -486,18 +548,20 @@ img {
 ========================================= */
 
 .social-list {
-  margin-top: 65px;
+  margin-top: clamp(40px, 6vw, 65px);
   border-top: 1px solid var(--line);
 }
 
 .social-link {
   min-height: 85px;
   display: grid;
-  grid-template-columns: 0.3fr 1.5fr 1fr 40px;
+  grid-template-columns: 45px minmax(0, 1.5fr) minmax(0, 1fr) 40px;
   align-items: center;
   gap: 15px;
   border-bottom: 1px solid var(--line);
-  transition: 0.3s ease;
+  transition:
+    padding var(--transition),
+    background var(--transition);
 }
 
 .social-link:hover {
@@ -513,17 +577,18 @@ img {
 }
 
 .social-name {
-  font-family: "DM Sans", sans-serif;
+  min-width: 0;
   font-size: clamp(15px, 1.5vw, 19px);
   font-weight: 700;
   letter-spacing: 2px;
+  overflow-wrap: anywhere;
 }
 
 .social-arrow {
   color: var(--gold);
   font-size: 24px;
   text-align: right;
-  transition: transform 0.3s;
+  transition: transform var(--transition);
 }
 
 .social-link:hover .social-arrow {
@@ -535,7 +600,7 @@ img {
 ========================================= */
 
 .footer {
-  padding: 45px 7%;
+  padding: 45px var(--side-padding);
   background: #0b0b0a;
   border-top: 1px solid var(--line);
   display: flex;
@@ -550,33 +615,23 @@ img {
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 1.5px;
+  line-height: 1.8;
 }
 
 /* =========================================
-   TEXT HOVER ANIMATION
+   HOVER EFFECT - DESKTOP ONLY
 ========================================= */
 
 @media (hover: hover) and (pointer: fine) {
-  h1,
-  h2,
-  h3,
-  p,
-  a,
-  span {
-    transition:
-      transform 0.3s ease,
-      color 0.3s ease,
-      text-shadow 0.3s ease;
+  .nav a:hover,
+  .header-cta:hover,
+  .hero-bottom a:hover {
+    color: var(--gold-light);
   }
 
-  h1:hover,
-  h2:hover,
-  h3:hover,
-  p:hover,
-  a:hover,
-  span:hover {
-    transform: translateY(-4px) scale(1.025);
-    text-shadow: 0 0 12px rgba(201, 166, 77, 0.25);
+  .hero h1:hover,
+  .connect h2:hover {
+    text-shadow: 0 0 18px rgba(201, 166, 77, 0.15);
   }
 
   .gold-text:hover,
@@ -599,36 +654,113 @@ img {
   0% {
     transform: translateY(0) scale(1);
   }
-
   30% {
-    transform: translateY(-7px) scale(1.06);
+    transform: translateY(-7px) scale(1.04);
   }
-
   60% {
-    transform: translateY(3px) scale(0.97);
+    transform: translateY(3px) scale(0.98);
   }
-
   100% {
     transform: translateY(0) scale(1);
   }
 }
 
 /* =========================================
-   TABLET RESPONSIVE
+   LARGE DESKTOP
 ========================================= */
 
-@media (max-width: 800px) {
+@media (min-width: 1440px) {
+  .hero-content {
+    padding-top: 75px;
+    padding-bottom: 75px;
+  }
+
+  .hero h1 {
+    font-size: 108px;
+  }
+
+  .hero-visual {
+    min-height: 520px;
+  }
+}
+
+/* =========================================
+   TABLET & SMALL LAPTOP
+========================================= */
+
+@media (max-width: 900px) {
+  :root {
+    --side-padding: 6%;
+  }
+
   .header {
-    padding: 0 5%;
-    min-height: 72px;
+    min-height: 75px;
   }
 
-  .nav {
-    gap: 20px;
+  .hero {
+    min-height: auto;
   }
 
-  .nav a {
-    font-size: 9px;
+  .hero-content {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding: 60px 0 45px;
+  }
+
+  .hero-copy {
+    max-width: 650px;
+  }
+
+  .hero h1 {
+    font-size: clamp(58px, 11vw, 90px);
+  }
+
+  .hero-visual {
+    min-height: clamp(370px, 60vw, 470px);
+  }
+
+  .logo-frame {
+    width: clamp(220px, 42vw, 300px);
+  }
+
+  .orbit-outer {
+    width: min(90%, 400px);
+  }
+
+  .orbit-middle {
+    width: min(78%, 340px);
+  }
+
+  .orbit-inner {
+    width: min(66%, 285px);
+  }
+
+  .connect-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .connect-intro {
+    max-width: 400px;
+  }
+
+  .social-link {
+    grid-template-columns: 35px minmax(0, 1fr) 30px;
+  }
+
+  .social-detail {
+    display: none;
+  }
+}
+
+/* =========================================
+   TABLET PORTRAIT
+========================================= */
+
+@media (max-width: 600px) {
+  .header {
+    min-height: 68px;
   }
 
   .header-cta {
@@ -636,83 +768,97 @@ img {
   }
 
   .hero {
-    min-height: auto;
-    padding: 25px 6%;
+    padding-top: 22px;
+    padding-bottom: 22px;
   }
 
   .hero-content {
-    grid-template-columns: 1fr;
-    gap: 20px;
-    padding: 65px 0 45px;
+    padding: 55px 0 40px;
   }
 
-  .hero h1 {
-    font-size: clamp(53px, 12vw, 85px);
+  .hero-description {
+    max-width: 100%;
+    font-size: 13px;
+    margin: 23px 0 28px;
   }
 
   .hero-visual {
-    min-height: clamp(370px, 65vw, 470px);
+    min-height: 350px;
   }
 
   .logo-frame {
-    width: clamp(220px, 45vw, 290px);
+    width: min(65vw, 270px);
   }
 
   .orbit-outer {
-    width: min(90%, 390px);
+    width: min(94%, 350px);
   }
 
   .orbit-middle {
-    width: min(78%, 330px);
+    width: min(82%, 300px);
   }
 
   .orbit-inner {
-    width: min(66%, 275px);
+    width: min(70%, 250px);
+  }
+
+  .visual-caption {
+    font-size: 8px;
+    letter-spacing: 3px;
+  }
+
+  .visual-number {
+    font-size: 8px;
+  }
+
+  .statement {
+    padding: 27px 0;
   }
 
   .marquee-content {
-    font-size: 27px;
-    gap: 35px;
-    padding-right: 35px;
+    font-size: 25px;
   }
 
   .connect {
-    padding: 75px 7%;
+    padding-top: 65px;
+    padding-bottom: 70px;
   }
 
   .connect-heading {
-    align-items: start;
-    flex-direction: column;
-    gap: 25px;
+    margin-top: 35px;
   }
 
-  .connect-intro {
-    gap: 12px;
+  .connect h2 {
+    font-size: clamp(48px, 10vw, 68px);
+  }
+
+  .social-list {
+    margin-top: 40px;
   }
 
   .social-link {
-    grid-template-columns: 30px 1fr 25px;
-    min-height: 80px;
-  }
-
-  .social-detail {
-    display: none;
+    min-height: 76px;
   }
 
   .footer {
     flex-direction: column;
     text-align: center;
+    padding-top: 38px;
+    padding-bottom: 38px;
   }
 }
 
 /* =========================================
-   MOBILE RESPONSIVE
+   SMALL MOBILE
 ========================================= */
 
 @media (max-width: 420px) {
+  :root {
+    --side-padding: 5%;
+  }
+
   .header {
-    min-height: 65px;
-    padding: 0 5%;
+    min-height: 64px;
   }
 
   .nav {
@@ -724,35 +870,40 @@ img {
     letter-spacing: 1px;
   }
 
-  .hero {
-    padding: 22px 5%;
-  }
-
   .hero-topline,
   .hero-bottom {
     font-size: 7px;
     letter-spacing: 0.8px;
+    gap: 8px;
   }
 
   .hero h1 {
-    font-size: clamp(44px, 12vw, 52px);
+    font-size: clamp(43px, 11.5vw, 52px);
     letter-spacing: -2px;
   }
 
-  .hero-description {
-    font-size: 13px;
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+
+  .primary-button {
+    gap: 22px;
+    padding: 14px 16px;
+    font-size: 9px;
   }
 
   .hero-visual {
-    min-height: 340px;
+    min-height: 325px;
   }
 
   .logo-frame {
-    width: min(72vw, 245px);
+    width: min(68vw, 245px);
   }
 
   .orbit-outer {
-    width: min(92%, 320px);
+    width: min(94%, 320px);
   }
 
   .orbit-middle {
@@ -765,29 +916,29 @@ img {
 
   .visual-caption {
     bottom: 0;
-    font-size: 8px;
+    font-size: 7px;
   }
 
   .visual-number {
-    font-size: 8px;
+    font-size: 7px;
   }
 
   .statement {
-    padding: 28px 0;
+    padding: 25px 0;
   }
 
   .marquee-content {
-    font-size: 23px;
-    gap: 25px;
-    padding-right: 25px;
+    font-size: 22px;
+    gap: 23px;
+    padding-right: 23px;
   }
 
   .connect {
-    padding: 65px 6%;
+    padding: 60px 6%;
   }
 
   .connect h2 {
-    font-size: clamp(42px, 11vw, 55px);
+    font-size: clamp(42px, 10.5vw, 55px);
     letter-spacing: -2px;
   }
 
@@ -801,22 +952,35 @@ img {
   }
 
   .social-link {
-    min-height: 72px;
+    min-height: 70px;
+    grid-template-columns: 27px minmax(0, 1fr) 25px;
+    gap: 10px;
   }
 
   .social-name {
-    font-size: 14px;
-    letter-spacing: 1.5px;
+    font-size: 13px;
+    letter-spacing: 1.3px;
+  }
+
+  .social-number {
+    font-size: 9px;
+  }
+
+  .social-arrow {
+    font-size: 21px;
   }
 
   .footer {
-    padding: 35px 6%;
+    padding: 32px 6%;
+  }
+
+  .footer p {
+    font-size: 8px;
   }
 
   .copyright {
+    font-size: 7px;
     text-align: center;
-    line-height: 1.8;
-    font-size: 8px;
   }
 }
 
@@ -835,18 +999,27 @@ img {
 
   .hero-topline {
     font-size: 6px;
+    letter-spacing: 0.5px;
   }
 
-  .logo-frame {
-    width: 195px;
+  .hero h1 {
+    font-size: 41px;
   }
 
   .hero-visual {
-    min-height: 310px;
+    min-height: 290px;
+  }
+
+  .logo-frame {
+    width: 190px;
+  }
+
+  .connect h2 {
+    font-size: 40px;
   }
 
   .social-name {
-    font-size: 12px;
+    font-size: 11px;
   }
 }
 
@@ -859,15 +1032,18 @@ img {
     scroll-behavior: auto;
   }
 
-  .orbit,
-  .marquee-track,
-  .connect-arrow {
-    animation: none;
-  }
-
   *,
   *::before,
   *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .orbit,
+  .marquee-track,
+  .connect-arrow {
+    animation: none !important;
   }
 }
