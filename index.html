@@ -11,26 +11,32 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  >
 
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
   <header class="header">
-    <nav class="nav">
+    <nav class="nav" aria-label="Navigasi utama">
       <a href="#home">HOME</a>
       <a href="#connect">CONNECT</a>
     </nav>
 
     <a href="#connect" class="header-cta">
-      GET IN TOUCH <span>↗</span>
+      GET IN TOUCH <span aria-hidden="true">↗</span>
     </a>
   </header>
 
-  <main>
+  <main id="main-content">
 
+    <!-- HERO SECTION -->
     <section class="hero" id="home">
 
       <div class="hero-topline">
@@ -43,7 +49,7 @@
         <div class="hero-copy">
 
           <p class="eyebrow">
-            <span></span>
+            <span aria-hidden="true"></span>
             STYLE IS YOUR IDENTITY
           </p>
 
@@ -53,27 +59,27 @@
           </h1>
 
           <p class="hero-description">
-            Bukan sekedar pakaian. Ini tentang karakter,
+            Bukan sekadar pakaian. Ini tentang karakter,
             kepercayaan diri, dan cara kamu mengekspresikan diri.
           </p>
 
           <a href="#connect" class="primary-button">
-            EXPLORE AJ APAREL <span>↗</span>
+            EXPLORE AJ APAREL <span aria-hidden="true">↗</span>
           </a>
 
         </div>
 
-        <div class="hero-visual">
+        <div class="hero-visual" aria-label="Logo AJ APAREL">
 
-          <div class="orbit orbit-outer">
+          <div class="orbit orbit-outer" aria-hidden="true">
             <span class="orbit-dot"></span>
           </div>
 
-          <div class="orbit orbit-middle">
+          <div class="orbit orbit-middle" aria-hidden="true">
             <span class="orbit-dot"></span>
           </div>
 
-          <div class="orbit orbit-inner">
+          <div class="orbit orbit-inner" aria-hidden="true">
             <span class="orbit-dot"></span>
           </div>
 
@@ -83,6 +89,7 @@
                 src="image/aj.aparel.png"
                 alt="Logo AJ APAREL"
                 class="main-logo"
+                fetchpriority="high"
               >
             </div>
           </div>
@@ -101,7 +108,8 @@
 
     </section>
 
-    <section class="statement">
+    <!-- BRAND STATEMENT -->
+    <section class="statement" aria-label="Brand statement">
 
       <div class="marquee-track">
 
@@ -127,6 +135,7 @@
 
     </section>
 
+    <!-- CONNECT SECTION -->
     <section class="connect" id="connect">
 
       <div class="section-index">
@@ -144,16 +153,13 @@
           </h2>
         </div>
 
-        <p class="connect-intro">
+        <div class="connect-intro">
           Temukan AJ APAREL, lihat katalog,
-          dan hubungi kami melalui platfrom di bawah ini.
-        </p>
-        
-      <div class="connect-intro">
-        Temukan AJ APAREL, lihat katalog,
-        dan hubungi kami melalui platform di bawah ini.
-      
-        <span class="connect-arrow" aria-hidden="true">↓</span>
+          dan hubungi kami melalui platform di bawah ini.
+
+          <span class="connect-arrow" aria-hidden="true">↓</span>
+        </div>
+
       </div>
 
       <div class="social-list">
@@ -170,7 +176,7 @@
           <span class="social-number">01</span>
           <span class="social-name">WHATSAPP</span>
           <span class="social-detail">Chat with us</span>
-          <span class="social-arrow">↗</span>
+          <span class="social-arrow" aria-hidden="true">↗</span>
         </a>
 
         <!-- FACEBOOK -->
@@ -180,11 +186,12 @@
           href="#"
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="Facebook AJ APAREL"
         >
           <span class="social-number">02</span>
           <span class="social-name">FACEBOOK</span>
           <span class="social-detail">Follow our page</span>
-          <span class="social-arrow">↗</span>
+          <span class="social-arrow" aria-hidden="true">↗</span>
         </a>
 
         <!-- KATALOG -->
@@ -194,11 +201,12 @@
           href="#"
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="Lihat katalog AJ APAREL"
         >
           <span class="social-number">03</span>
           <span class="social-name">KATALOG</span>
           <span class="social-detail">Explore our collection</span>
-          <span class="social-arrow">↗</span>
+          <span class="social-arrow" aria-hidden="true">↗</span>
         </a>
 
         <!-- TIKTOK -->
@@ -206,12 +214,14 @@
           class="social-link"
           id="tiktok-link"
           href="#"
+          target="_blank"
+          rel="noopener noreferrer"
           aria-label="TikTok AJ APAREL"
         >
           <span class="social-number">04</span>
           <span class="social-name">TIKTOK</span>
           <span class="social-detail">Follow our TikTok</span>
-          <span class="social-arrow">↗</span>
+          <span class="social-arrow" aria-hidden="true">↗</span>
         </a>
 
       </div>
@@ -220,6 +230,7 @@
 
   </main>
 
+  <!-- FOOTER -->
   <footer class="footer">
 
     <p>WEAR YOUR IDENTITY. OWN YOUR STYLE.</p>
@@ -231,58 +242,44 @@
   </footer>
 
   <script>
-
     // SOCIAL MEDIA LINKS
     const socialLinks = {
-
-      // WHATSAPP: PESAN LANGSUNG TANPA SALAM
       whatsapp:
         "https://wa.me/6282220368163?text=Bisa%20custom%20jersey%20dan%20sablon%20kaos%3F",
 
-      // FACEBOOK
       facebook:
         "https://www.facebook.com/share/1GFoL5ohAn/?mibextid=wwXIfr",
 
-      // KATALOG
       katalog:
         "https://drive.google.com/file/d/1b7FqGxWcSudVFU2AX6ULXBQ0m15NMD-E/view?usp=sharing",
 
-      // TIKTOK
-      tiktok: "https://www.tiktok.com/@aj.aparel?_r=1&_t=ZS-9CKr6BenIo5"
-
+      tiktok:
+        "https://www.tiktok.com/@aj.aparel?_r=1&_t=ZS-9CKr6BenIo5"
     };
 
     // APPLY SOCIAL MEDIA LINKS
-    document.getElementById("whatsapp-link").href =
-      socialLinks.whatsapp;
+    const linkElements = {
+      whatsapp: document.getElementById("whatsapp-link"),
+      facebook: document.getElementById("facebook-link"),
+      katalog: document.getElementById("katalog-link"),
+      tiktok: document.getElementById("tiktok-link")
+    };
 
-    document.getElementById("facebook-link").href =
-      socialLinks.facebook;
-
-    document.getElementById("katalog-link").href =
-      socialLinks.katalog;
-
-    // TIKTOK LINK
-    const tiktokElement =
-      document.getElementById("tiktok-link");
-
-    if (socialLinks.tiktok) {
-      tiktokElement.href = socialLinks.tiktok;
-      tiktokElement.target = "_blank";
-      tiktokElement.rel = "noopener noreferrer";
-    } else {
-      tiktokElement.addEventListener("click", function(event) {
-        event.preventDefault();
-      });
-    }
+    Object.entries(linkElements).forEach(([name, element]) => {
+      if (element && socialLinks[name]) {
+        element.href = socialLinks[name];
+      }
+    });
 
     // AUTOMATIC COPYRIGHT YEAR
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
+    const yearElement = document.getElementById("year");
 
-    // CLICK ANIMATION FOR TEXT
+    if (yearElement) {
+      yearElement.textContent = new Date().getFullYear();
+    }
+
+    // TEXT CLICK ANIMATION
     document.addEventListener("click", function(event) {
-
       const element = event.target.closest(
         "h1, h2, h3, p, a, span"
       );
@@ -302,9 +299,7 @@
         },
         { once: true }
       );
-
     });
-
   </script>
 
 </body>
